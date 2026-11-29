@@ -1,0 +1,95 @@
+{
+  "flights": [
+    {
+      "id": 1,
+      "from": "Chennai",
+      "to": "Bangalore",
+      "departureDate": "2026-12-10",
+      "airline": "IndiGo",
+      "flightNumber": "6E-502",
+      "departureAirport": "MAA",
+      "arrivalAirport": "BLR",
+      "departureTime": "06:15",
+      "arrivalTime": "07:20",
+      "duration": "1h 05m",
+      "price": 3500,
+      "stops": 0
+    },
+    {
+      "id": 2,
+      "from": "Chennai",
+      "to": "Bangalore",
+      "departureDate": "2026-12-10",
+      "airline": "Air India Express",
+      "flightNumber": "IX-2741",
+      "departureAirport": "MAA",
+      "arrivalAirport": "BLR",
+      "departureTime": "08:30",
+      "arrivalTime": "09:40",
+      "duration": "1h 10m",
+      "price": 4200,
+      "stops": 0
+    },
+    {
+      "id": 3,
+      "from": "Chennai",
+      "to": "Bangalore",
+      "departureDate": "2026-12-10",
+      "airline": "Akasa Air",
+      "flightNumber": "QP-1321",
+      "departureAirport": "MAA",
+      "arrivalAirport": "BLR",
+      "departureTime": "11:00",
+      "arrivalTime": "12:15",
+      "duration": "1h 15m",
+      "price": 3900,
+      "stops": 0
+    },
+    {
+      "id": 4,
+      "from": "Chennai",
+      "to": "Bangalore",
+      "departureDate": "2026-12-10",
+      "airline": "IndiGo",
+      "flightNumber": "6E-604",
+      "departureAirport": "MAA",
+      "arrivalAirport": "BLR",
+      "departureTime": "16:30",
+      "arrivalTime": "17:40",
+      "duration": "1h 10m",
+      "price": 3200,
+      "stops": 0
+    },
+    {
+      "id": 5,
+      "from": "Chennai",
+      "to": "Mumbai",
+      "departureDate": "2026-12-10",
+      "airline": "IndiGo",
+      "flightNumber": "6E-521",
+      "departureAirport": "MAA",
+      "arrivalAirport": "BOM",
+      "departureTime": "09:00",
+      "arrivalTime": "11:00",
+      "duration": "2h",
+      "price": 5500,
+      "stops": 0
+    },
+    {
+  "id": 6,
+  "from": "Chennai",
+  "to": "Bangalore",
+  "departureDate": "2026-12-10",
+  "airline": "Sample Airways",
+  "flightNumber": "MOCK-701",
+  "departureAirport": "MAA",
+  "arrivalAirport": "BLR",
+  "departureTime": "14:00",
+  "arrivalTime": "17:20",
+  "duration": "3h 20m",
+  "price": 2800,
+  "stops": 1
+}
+
+  ]
+}

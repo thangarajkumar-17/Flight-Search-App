@@ -1,0 +1,90 @@
+<div class="details-container">
+
+  <button  type="button" class="back-button"  (click)="goBack()">
+    ← Back to Search
+  </button>
+
+  <h1>Flight Details</h1>
+
+  @if (isLoading) {
+    <p class="message">
+      Loading flight details...
+    </p>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (flight; as selectedFlight) {
+    <div class="details-card">
+      <div class="flight-header">
+        <div>
+          <h2>{{ selectedFlight.airline }}</h2>
+          <p>{{ selectedFlight.flightNumber }}</p>
+        </div>
+
+        <h2 class="price">
+          {{ selectedFlight.price | currency:'INR':'symbol':'1.0-0' }}
+        </h2>
+      </div>
+
+      <hr>
+
+      <h3>Journey Information</h3>
+      <div class="journey">
+        <div>
+          <h2>{{ selectedFlight.departureTime }}</h2>
+          <h3>{{ selectedFlight.departureAirport }}</h3>
+          <p>{{ selectedFlight.from }}</p>
+        </div>
+
+        <div class="duration">
+          <p>{{ selectedFlight.duration }}</p>
+          <div class="route-line"></div>
+          <p> {{ selectedFlight.stops === 0 ? 'Non-stop' : selectedFlight.stops + ' Stop(s)' }}  </p>
+        </div>
+
+        <div>
+          <h2>{{ selectedFlight.arrivalTime }}</h2>
+          <h3>{{ selectedFlight.arrivalAirport }}</h3>
+          <p>{{ selectedFlight.to }}</p>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <h3>Additional Information</h3>
+
+      <div class="info-grid">
+
+        <div>
+          <label>Departure Date</label>
+          <p>{{ selectedFlight.departureDate }}</p>
+        </div>
+
+        <div>
+          <label>Flight Number</label>
+          <p>{{ selectedFlight.flightNumber }}</p>
+        </div>
+
+        <div>
+          <label>Airline</label>
+          <p>{{ selectedFlight.airline }}</p>
+        </div>
+
+        <div>
+          <label>Number of Stops</label>
+          <p>{{ selectedFlight.stops }}</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

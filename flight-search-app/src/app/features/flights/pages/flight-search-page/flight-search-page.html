@@ -1,0 +1,66 @@
+<div class="page-container">
+
+  <header class="page-header">
+
+    <h1>Flight Search Application</h1>
+
+  </header>
+
+  <!-- Search Form -->
+  <app-search-form
+    (searchSubmitted)="onSearch($event)">
+  </app-search-form>
+
+  <!-- Loading -->
+  @if (isLoading) {
+    <div class="message">
+      Searching for available flights...
+    </div>
+  }
+
+  <!-- Error -->
+  @if (errorMessage) {
+    <div class="error-message" role="alert">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- No API results -->
+  @if (
+    hasSearched &&
+    !isLoading &&
+    !errorMessage &&
+    flights.length === 0
+  ) {
+    <div class="message">
+      No flights found for your search.
+    </div>
+  }
+
+  <!-- Filters and Results -->
+  @if (flights.length > 0 && !isLoading) {
+
+    <app-flight-filter
+      (filtersChanged)="onFiltersChanged($event)">
+    </app-flight-filter>
+
+    <!-- Filtered Results -->
+    @if (filteredFlights.length > 0) {
+
+      <app-flight-list
+        [flights]="filteredFlights"
+        (flightSelected)="onFlightSelected($event)">
+      </app-flight-list>
+
+    }
+    @else {
+
+      <div class="message">
+        No flights match the selected filters.
+      </div>
+
+    }
+
+  }
+
+</div>

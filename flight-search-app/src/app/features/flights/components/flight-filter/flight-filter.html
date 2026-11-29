@@ -1,0 +1,46 @@
+<div class="filter-container">
+
+  <h3>Filter Flights</h3>
+
+  <div class="filter-controls">
+
+    <!-- Price Filter -->
+    <div class="filter-group">
+      <label for="maxPrice">
+        Maximum Price (₹)
+      </label>
+
+      <input
+        id="maxPrice"
+        type="number"
+        min="0"
+        step="100"
+        placeholder="Enter maximum price"
+        [value]="maxPrice ?? ''"
+        (input)="onPriceChange($event)"
+      />
+
+    </div>
+
+    <!-- Stops Filter -->
+    <div class="filter-group">
+
+      <label for="stops">
+        Number of Stops
+      </label>
+
+      <select id="stops" [value]="stops" (change)="onStopsChange($event)">
+        <option value="all">All Stops</option>
+        <option value="0">Non-stop</option>
+        <option value="1">1 Stop</option>
+        <option value="2+">2 or More Stops</option>
+      </select>
+
+    </div>
+
+    <!-- Reset -->
+    <button type="button" class="reset-button" (click)="resetFilters()"> Reset Filters </button>
+
+  </div>
+
+</div>
