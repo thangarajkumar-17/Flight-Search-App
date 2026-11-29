@@ -1,0 +1,16 @@
+<section class="results-section">
+
+  <div class="results-header">
+    <h2>Available Flights</h2>
+    <span>{{ flights.length }} flights found</span>
+  </div>
+<hr>
+  <div class="flight-list">
+
+    @for (flight of flights; track flight.id) {
+      <app-flight-card [flight]="flight" (viewDetails)="onViewDetails($event)"> </app-flight-card>
+    }
+
+  </div>
+
+</section>

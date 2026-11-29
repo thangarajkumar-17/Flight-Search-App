@@ -1,0 +1,120 @@
+<div class="search-card">
+
+  <div class="search-header">
+    <h2>Search Flights</h2>
+  </div>
+
+  <form  [formGroup]="searchForm"  (ngSubmit)="onSubmit()"  novalidate >
+
+    <div class="form-grid">
+      <!-- From -->
+      <div class="form-group">
+        <label for="from">From</label>
+        <input id="from" type="text" formControlName="from" placeholder="Enter departure city" />
+
+        @if (searchForm.controls.from.touched) {
+          @if (searchForm.controls.from.hasError('required')) {
+            <span class="error"> Departure location is required.</span>
+          }
+          @else if (searchForm.controls.from.hasError('whitespace')) {
+            <span class="error"> Departure location cannot contain only spaces.</span>
+          }
+        }
+      </div>
+
+      <!-- To -->
+      <div class="form-group">
+        <label for="to">To</label>
+        <input  id="to" type="text" formControlName="to"  placeholder="Enter destination city"   />
+
+        @if (searchForm.controls.to.touched) {
+          @if (searchForm.controls.to.hasError('required')) {
+            <span class="error">
+              Destination is required.
+            </span>
+          }
+          @else if (searchForm.controls.to.hasError('whitespace')) {
+            <span class="error">
+              Destination cannot contain only spaces.
+            </span>
+          }
+        }
+      </div>
+
+      <!-- Same location validation -->
+      @if (
+        searchForm.hasError('sameLocation') && (searchForm.controls.from.touched ||  searchForm.controls.to.touched)
+      ) {
+        <p class="error full-width">
+          Departure and destination cannot be the same.
+        </p>
+      }
+
+      <!-- Departure Date -->
+      <div class="form-group">
+        <label for="departureDate">
+          Departure Date
+        </label>
+        <input id="departureDate" type="date"  formControlName="departureDate"  />
+
+        @if ( searchForm.controls.departureDate.touched &&  searchForm.controls.departureDate.hasError('required')
+        ) {
+          <span class="error">
+            Departure date is required.
+          </span>
+        }
+
+      </div>
+
+      <!-- Return Date -->
+      <div class="form-group">
+
+        <label for="returnDate">
+          Return Date
+        </label>
+
+        <input   id="returnDate"  type="date" formControlName="returnDate"    />
+
+        @if (   searchForm.hasError('invalidReturnDate') && searchForm.controls.returnDate.touched  ) {
+          <span class="error">
+            Return date cannot be before departure date.
+          </span>
+        }
+      </div>
+
+      <!-- Passengers -->
+      <div class="form-group">
+
+        <label for="passengers">
+          Number of Passengers
+        </label>
+
+        <input id="passengers" type="number"  formControlName="passengers"   min="1" max="9" step="1"   />
+
+        @if (searchForm.controls.passengers.touched && searchForm.controls.passengers.invalid
+        ) {
+          @if (searchForm.controls.passengers.hasError('required')) {
+            <span class="error">
+              Passenger count is required.
+            </span>
+          }
+          @else {
+            <span class="error">
+              Passengers must be a whole number between 1 and 9.
+            </span>
+          }
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- Search Button -->
+    <button  type="submit"  class="search-button"  >
+      Search Flights
+    </button>
+
+  </form>
+
+</div>

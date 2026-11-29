@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+.filter-container {
+  padding: 20px;
+  margin: 25px 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  h3 {
+    margin: 0 0 20px;
+    color: #1e293b;
+  }
+}
+
+.filter-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 180px;
+  gap: 8px;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  input,
+  select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #ffffff;
+  }
+}
+
+.reset-button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #64748b;
+  color: #ffffff;
+  cursor: pointer;
+
+  &:hover {
+    background: #475569;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

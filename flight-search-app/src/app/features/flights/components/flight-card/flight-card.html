@@ -1,0 +1,46 @@
+<div class="flight-card">
+
+    <div class="flight-header">
+
+        <div>
+            <h3>{{ flight.airline }}</h3>
+            <span>{{ flight.flightNumber }}</span>
+        </div>
+
+        <div class="flight-price">
+            {{ flight.price | currency:'INR':'symbol':'1.0-0' }}
+        </div>
+
+    </div>
+
+    <div class="flight-route">
+
+        <div class="location">
+            <h2>{{ flight.departureTime }}</h2>
+            <span>{{ flight.departureAirport }}</span>
+        </div>
+
+        <div class="flight-duration">
+            <span>{{ flight.duration }}</span>
+            <div class="route-line"></div>
+            <span>
+                {{ flight.stops === 0 ? 'Non-stop' : flight.stops + ' stop(s)' }}
+            </span>
+        </div>
+
+        <div class="location">
+            <h2>{{ flight.arrivalTime }}</h2>
+            <span>{{ flight.arrivalAirport }}</span>
+        </div>
+
+    </div>
+
+    <div class="flight-footer">
+
+        <button type="button" (click)="onViewDetails()">
+            View Details
+        </button>
+
+    </div>
+
+</div>
